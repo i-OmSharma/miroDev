@@ -3,6 +3,8 @@
 A real-time collaborative whiteboard for teams. Create boards inside an
 organization, draw together, and see each other's cursors and changes live.
 
+**Live:** https://miro-frontend-livid.vercel.app
+
 ## Features
 
 **Boards**
@@ -209,13 +211,27 @@ backend.
 Environment variable changes take effect only after a redeploy. The API accepts
 one frontend origin, so Vercel preview URLs cannot open boards.
 
+### Redeploy with the Vercel CLI
+
+The live projects (`miro-backend`, `miro-frontend`) are deployed from the CLI,
+so a Git push does not update them.
+
+```bash
+# Convex functions (from backend/)
+npx convex deploy
+
+# API
+cd backend && vercel deploy --prod
+
+# Web app: built locally, because it imports ../backend/convex
+cd frontend
+vercel pull --yes --environment=production
+vercel build --prod
+vercel deploy --prebuilt --prod
+```
+
 ## Known limitations
 
 - Convex queries and favourite mutations do not verify organization membership.
   Fix this before storing anything sensitive.
 - The only automated test covers the API's rejection of signed-out requests.
-
-## Credits
-
-Based on the [Miro clone tutorial](https://www.youtube.com/watch?v=ADJKbuayubE)
-by [Code with Antonio](https://www.youtube.com/@codewithantonio).
