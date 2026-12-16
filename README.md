@@ -3,7 +3,24 @@
 A real-time collaborative whiteboard for teams. Create boards inside an
 organization, draw together, and see each other's cursors and changes live.
 
-**Live:** https://miro-frontend-livid.vercel.app
+| | |
+|---|---|
+| **Live app** | https://miro-dev.vercel.app |
+| **API** | https://miro-backend.vercel.app |
+| **Repository** | https://github.com/i-OmSharma/miroDev |
+
+## Contents
+
+- [Features](#features)
+- [Tech stack](#tech-stack)
+- [Architecture](#architecture)
+- [Project structure](#project-structure)
+- [Getting started](#getting-started)
+- [Scripts](#scripts)
+- [API](#api)
+- [Deployment](#deployment)
+- [Troubleshooting](#troubleshooting)
+- [Known limitations](#known-limitations)
 
 ## Features
 
@@ -57,8 +74,11 @@ board.
 │   ├── app.js            Express app and POST /api/liveblocks-auth
 │   ├── server.js         Local server entry point
 │   ├── app.test.js       API test
+│   ├── vercel.json       Express preset for Vercel
 │   └── convex/           Database schema, queries and mutations
 └── frontend/
+    ├── vercel.json       Single-page app rewrites
+    ├── vite.config.ts    Path aliases and dev proxy
     ├── public/           Static assets
     └── src/
         ├── app/          Dashboard and board screens
@@ -75,14 +95,14 @@ folders must stay in the same repository.
 
 ### Prerequisites
 
-- Node.js 22 or later
+- Node.js 22 or 24
 - Accounts on Clerk, Convex and Liveblocks
 
 ### 1. Install
 
 ```bash
-git clone <repo-url> miro-dev
-cd miro-dev
+git clone https://github.com/i-OmSharma/miroDev.git
+cd miroDev
 (cd backend && npm install)
 (cd frontend && npm install)
 ```
@@ -213,7 +233,7 @@ one frontend origin, so Vercel preview URLs cannot open boards.
 
 ### Redeploy with the Vercel CLI
 
-The live projects (`miro-backend`, `miro-frontend`) are deployed from the CLI,
+The live projects (`miro-backend`, `miro-dev`) are deployed from the CLI,
 so a Git push does not update them.
 
 ```bash
@@ -229,6 +249,16 @@ vercel pull --yes --environment=production
 vercel build --prod
 vercel deploy --prebuilt --prod
 ```
+
+## Troubleshooting
+
+| Symptom | Cause and fix |
+|---|---|
+| Blank page, console says `Set VITE_CONVEX_URL...` | Fill `frontend/.env` and restart Vite |
+| API exits with `Missing in backend/.env` | Add the listed variables |
+| `CLERK_JWT_ISSUER_DOMAIN ... value was not set` | Set it on the Convex deployment, not in `.env` |
+| Stuck on the loading logo after sign-in | Check the Clerk JWT template is named `convex` and the issuer domain matches |
+| Board canvas never loads | `FRONTEND_URL` must exactly match the app's origin; check the Liveblocks key |
 
 ## Known limitations
 
